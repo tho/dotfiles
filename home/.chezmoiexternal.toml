@@ -34,15 +34,13 @@
     executable = true
     checksum.sha256 = "{{ get (dict "amd64" "0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b" "arm64" "ac0b48237f3d0283813e7154ec063237e519532feb0470c0881a1793ee78fd42") $arch }}"
 
-{{-   if not .sbx }}
-{{-     $v = "0.81.0" }}
+{{-   $v = "0.81.0" }}
 [".local/bin/nono"]
     type = "archive-file"
     url = "https://github.com/nolabs-ai/nono/releases/download/v{{ $v }}/nono-v{{ $v }}-{{ get (dict "amd64" "x86_64" "arm64" "aarch64") $arch }}-unknown-linux-gnu.tar.gz"
     path = "nono"
     executable = true
     checksum.sha256 = "{{ get (dict "amd64" "7ecc33ff9c349bdfa84b4496e7a7555f67bcc33f1e125c7df9efb653c6c4e569" "arm64" "a4d87ddb0917ef96224bcc41a2587318d7d0e92441e7ff454696e5980c9f7924") $arch }}"
-{{-   end }}
 
 {{-   $v = "0.13.7" }}
 {{-   $url := printf "https://github.com/astral-sh/uv/releases/download/%s/uv-%s-unknown-linux-gnu.tar.gz" $v (get (dict "amd64" "x86_64" "arm64" "aarch64") $arch) }}

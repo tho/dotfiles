@@ -22,18 +22,6 @@
 .local/bin/hunk
 {{ end }}
 
-{{ if .sbx }}
-.config/fish/conf.d/aliases.fish
-.config/nono
-.config/nono/**
-.config/shell/aliases.sh
-{{ end }}
-
-{{ if not (lookPath "sbx") }}
-.config/sbxenv
-.config/sbxenv/**
-{{ end }}
-
 {{ if not (lookPath "fish") }}
 .config/fish
 .config/fish/**
