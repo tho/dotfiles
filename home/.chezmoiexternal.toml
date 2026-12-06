@@ -19,12 +19,12 @@
     stripComponents = 1
     checksum.sha256 = "{{ get (dict "amd64" "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840" "arm64" "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92") $arch }}"
 
-{{-   $v = "0.24.1" }}
+{{-   $v = "0.25.0" }}
 [".hunk"]
     type = "archive"
     url = "https://github.com/modem-dev/hunk/releases/download/v{{ $v }}/hunkdiff-linux-{{ get (dict "amd64" "x64" "arm64" "arm64") $arch }}.tar.gz"
     stripComponents = 1
-    checksum.sha256 = "{{ get (dict "amd64" "4b8c98f8d97745499916cc1e1d2f27ffd258c6d6358dd4532f61e41c5eb19692" "arm64" "ab49c8aba82c3c9872f1c5eefd96d1c4c2491e5b80647f97b2e81fc6c4676deb") $arch }}"
+    checksum.sha256 = "{{ get (dict "amd64" "fc3301151a9b35400b0223d73041cea85fb18972d6dc5c97a2bbdc427fad2afe" "arm64" "12cf4a38ae1df282dee29fffe539134dd6943d667253a11c23b1d9ec249f1d88") $arch }}"
 
 {{-   $v = "0.66.3" }}
 [".local/bin/lazygit"]
