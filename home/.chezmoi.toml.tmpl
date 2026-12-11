@@ -9,6 +9,7 @@
 
 [data]
     osid = {{ $osID | quote }}
+    sbx = {{ stat "/etc/sandbox-persistent.sh" | not | not }}{{/* inside a Docker sbx sandbox */}}
     name = {{ $name | quote }}
     email = {{ $email | quote }}
 

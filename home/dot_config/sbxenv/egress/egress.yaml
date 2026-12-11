@@ -1,0 +1,27 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+displayName: Dotfiles egress
+description: Hosts the dotfiles and their tools need in a sandbox
+kind: mixin
+# Bump on any change, so `sbx env plan` shows the kit as changed.
+version: "0.2.0"
+capabilities:
+  - type: com.docker.sandbox/network-policy@2
+    config:
+      runtime:
+        allow:
+          - hosts:
+              # PyPI index and package downloads, for pip and uv.
+              - pypi.org
+              - files.pythonhosted.org
+              # Go toolchain download (go.dev redirects to dl.google.com).
+              - go.dev
+              - dl.google.com
+              # Go modules, their checksum database, and govulncheck's database.
+              - proxy.golang.org
+              - sum.golang.org
+              - vuln.go.dev
+              # superlogical blob storage.
+              - blob.superlogical.com
+              - 3xtpsvt5bhrezq6q.private.blob.vercel-storage.com
+            methods: [GET]
