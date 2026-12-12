@@ -4,7 +4,7 @@ displayName: Dotfiles egress
 description: Hosts the dotfiles and their tools need in a sandbox
 kind: mixin
 # Bump on any change, so `sbx env plan` shows the kit as changed.
-version: "0.2.0"
+version: "0.3.0"
 capabilities:
   - type: com.docker.sandbox/network-policy@2
     config:
@@ -22,6 +22,13 @@ capabilities:
               - sum.golang.org
               - vuln.go.dev
               # superlogical blob storage.
+              - dl.superlogical.com
               - blob.superlogical.com
               - 3xtpsvt5bhrezq6q.private.blob.vercel-storage.com
             methods: [GET]
+          - hosts:
+              # GitHub: git over HTTPS (pull and push both POST) and the
+              # REST and GraphQL APIs that gh uses.
+              - github.com
+              - api.github.com
+            methods: [GET, HEAD, POST, PUT, PATCH, DELETE]
