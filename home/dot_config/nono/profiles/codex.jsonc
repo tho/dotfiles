@@ -1,21 +1,12 @@
 {
   "extends": [
     "nolabs-ai/codex",
-    "hunk",
     "base"
   ],
   "meta": {
-    "name": "codex-ro",
-    "description": "Codex coding agent profile (ro)"
+    "name": "codex",
+    "description": "Codex coding agent profile"
   },
-  "binary": "codex",
-  "command_args": [
-    "--no-daemon",
-    "--sandbox",
-    "danger-full-access",
-    "--ask-for-approval",
-    "on-request"
-  ],
   "environment": {
     "allow_vars": [
       "CODEX_*",

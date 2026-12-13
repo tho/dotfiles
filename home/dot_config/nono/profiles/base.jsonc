@@ -1,10 +1,11 @@
 {
   "meta": {
     "name": "base",
-    "description": "Base profile"
+    "description": "Shared base profile for coding agents"
   },
   "groups": {
     "include": [
+      "git_config",
       "go_runtime",
       {
         "name": "go_runtime_linux",
@@ -13,7 +14,9 @@
       {
         "name": "go_runtime_macos",
         "when": "macos"
-      }
+      },
+      "python_runtime",
+      "unlink_protection"
     ],
     "exclude": [
       "nix_runtime",
@@ -25,55 +28,53 @@
       "vscode_macos"
     ]
   },
-  // The agent packs set this to true. Scalars resolve rightmost-wins across
-  // "extends", so this only overrides them while "base" stays last in the list.
-  "allow_launch_services": false,
   "workdir": {
-    "access": "read"
+    "access": "readwrite"
   },
   "filesystem": {
+    "allow": [
+      "$HOME/go/pkg/mod"
+    ],
     "read": [
       "$XDG_CONFIG_HOME/gh"
     ],
     "read_file": [
-      {
-        "path": "$HOME/Library/Keychains/login.keychain-db",
-        "when": "macos"
-      }
-    ],
-    "deny": [
-      // Landlock cannot carve a deny out of system_read_linux_core's grants,
-      // so these only take effect on macOS (Seatbelt).
-      {
-        "path": "/sbin",
-        "when": "macos"
-      },
-      {
-        "path": "/usr/sbin",
-        "when": "macos"
-      },
-      {
-        "path": "/Applications",
-        "when": "macos"
-      },
-      {
-        "path": "/cores",
-        "when": "macos"
-      },
-      {
-        "path": "/Volumes",
-        "when": "macos"
-      }
-    ],
-    "bypass_protection": [
-      {
-        "path": "$HOME/Library/Keychains/login.keychain-db",
-        "when": "macos"
-      }
+      "$HOME/.golangci.yml"
     ],
     "suppress_save_prompt": [
-      "~/.bash_history"
+      "$HOME/.bash_history",
+      "$HOME/.local/share/fish/fish_history"
     ]
+  },
+  "platform_overrides": {
+    "linux": {
+      "filesystem": {
+        "allow": [
+          "$XDG_CACHE_HOME/golangci-lint",
+          "$XDG_CACHE_HOME/uv"
+        ],
+        "read": [
+          "$HOME/.go",
+          "$HOME/.hunk"
+        ]
+      }
+    },
+    "macos": {
+      "filesystem": {
+        "allow": [
+          "$HOME/Library/Caches/golangci-lint",
+          "$HOME/Library/Caches/uv"
+        ],
+        // Landlock cannot carve denies out of system_read_linux_core, so these apply on macOS only.
+        "deny": [
+          "/sbin",
+          "/usr/sbin",
+          "/Applications",
+          "/cores",
+          "/Volumes"
+        ]
+      }
+    }
   },
   "environment": {
     "allow_vars": [
@@ -103,7 +104,8 @@
       "DISABLE_*",
       "GH_*",
       "GO*",
-      "CGO*"
+      "CGO*",
+      "HUNK_DISABLE_UPDATE_NOTICE"
     ],
     // GO* also matches Google credentials; deny takes precedence over allow.
     "deny_vars": [
@@ -114,7 +116,17 @@
   "network": {
     "block": false,
     "allow_domain": [
-      "api.github.com"
+      "github.com",
+      "api.github.com",
+      "proxy.golang.org",
+      "sum.golang.org",
+      "vuln.go.dev",
+      "pypi.org",
+      "files.pythonhosted.org"
+    ],
+    // hunk local server
+    "open_port": [
+      47657
     ]
   }
 }

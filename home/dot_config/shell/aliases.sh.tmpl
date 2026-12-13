@@ -1,3 +1,59 @@
-{{ range $name, $command := .aliases -}}
-alias {{ $name }}={{ $command | quote }}
+{{- if not .sbx -}}
+_nono_run() {
+    _nono_profile=$1
+    shift
+
+    if [ -n "${NONO_CAP_FILE:-}" ] || ! command -v nono >/dev/null 2>&1; then
+        command "$@"
+        return
+    fi
+
+    _nono_git_common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)
+    _nono_pwd=$(pwd -P)
+    case "$_nono_git_common" in
+        ""|"$_nono_pwd"|"$_nono_pwd"/*)
+            command nono run -s -p "$_nono_profile" --allow-cwd -- "$@"
+            ;;
+        *)
+            command nono run -s -p "$_nono_profile" --allow-cwd --allow "$_nono_git_common" -- "$@"
+            ;;
+    esac
+}
+
+agy() {
+    _nono_run antigravity agy "$@"
+}
+
+claude() {
+    _nono_auto=1
+    case "${1:-}" in
+        -h|--help|-v|-V|--version|auth|config|doctor|install|mcp|plugin|setup-token|update|upgrade)
+            _nono_auto=0
+            ;;
+    esac
+    for _nono_arg in "$@"; do
+        case "$_nono_arg" in
+            --permission-mode|--permission-mode=*)
+                _nono_auto=0
+                break
+                ;;
+        esac
+    done
+    if [ "$_nono_auto" -eq 1 ]; then
+        _nono_run claude claude --permission-mode=auto "$@"
+    else
+        _nono_run claude claude "$@"
+    fi
+}
+
+codex() {
+    case "${1:-}" in
+        -h|--help|-V|--version|agents|apply|app-server|cloud|completion|debug|exec|features|help|login|logout|mcp|mcp-server|queue|sandbox)
+            _nono_run codex codex "$@"
+            ;;
+        *)
+            _nono_run codex codex --no-daemon --sandbox danger-full-access --ask-for-approval on-request "$@"
+            ;;
+    esac
+}
 {{ end -}}

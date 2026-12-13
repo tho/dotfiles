@@ -1,9 +1,3 @@
-[aliases]
-nclaude = "nono run -s -p claude-rw --allow-cwd"
-nclaudero = "nono run -s -p claude-ro --allow-cwd"
-ncodex = "nono run -s -p codex-rw --allow-cwd"
-ncodexro = "nono run -s -p codex-ro --allow-cwd"
-
 [env]
 DISABLE_ERROR_REPORTING = 1
 DISABLE_TELEMETRY = 1
