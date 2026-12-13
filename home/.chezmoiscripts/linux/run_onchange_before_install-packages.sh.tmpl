@@ -1,6 +1,7 @@
 {{ if eq .osid "linux-debian" "linux-ubuntu" -}}
 
 {{ $packages := list
+     "bubblewrap"
      "ca-certificates"
      "curl"
      "fd-find"
@@ -9,6 +10,7 @@
      "jq"
      "ripgrep"
      "shellcheck"
+     "socat"
      "tree"
      "vim" -}}
 

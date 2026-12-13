@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+jq -s '
+  (.[0] // {})
+  | .permissions.deny = (((.permissions.deny // []) + [
+{{- range list ".aws" ".config/gcloud" ".git-credentials" ".gnupg" ".kube" ".netrc" ".ssh" }}
+      {{ printf "read_file(%s/%s)" $.chezmoi.homeDir . | toJson }},
+      {{ printf "write_file(%s/%s)" $.chezmoi.homeDir . | toJson }},
+{{- end }}
+      "command(sudo)"
+    ]) | unique)
+'

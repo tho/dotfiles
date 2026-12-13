@@ -43,14 +43,6 @@
     executable = true
     checksum.sha256 = "{{ get (dict "amd64" "0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b" "arm64" "ac0b48237f3d0283813e7154ec063237e519532feb0470c0881a1793ee78fd42") $arch }}"
 
-{{-   $v = "0.83.0" }}
-[".local/bin/nono"]
-    type = "archive-file"
-    url = "https://github.com/nolabs-ai/nono/releases/download/v{{ $v }}/nono-v{{ $v }}-{{ get (dict "amd64" "x86_64" "arm64" "aarch64") $arch }}-unknown-linux-gnu.tar.gz"
-    path = "nono"
-    executable = true
-    checksum.sha256 = "{{ get (dict "amd64" "e3e659589a8cfc7676d228c7e0657288f86c8cee83dce3947c7debeccce45aab" "arm64" "32916356a4c3a4d73a0ebe49586fddab0e8bd9d09652add359785ea02da5bed2") $arch }}"
-
 {{-   $v = "0.13.7" }}
 {{-   $url := printf "https://github.com/astral-sh/uv/releases/download/%s/uv-%s-unknown-linux-gnu.tar.gz" $v (get (dict "amd64" "x86_64" "arm64" "aarch64") $arch) }}
 {{-   $sha256 := get (dict "amd64" "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83" "arm64" "71279f8d3c67241e807b9d8db872d1bf541579fb9f08b7d1eb1682196d1e57dc") $arch }}

@@ -15,6 +15,12 @@
 {{- range $name, $_ := get $config "profiles" | default dict -}}
 {{-   $config = setValueAtPath (list "profiles" $name "analytics" "enabled") false $config -}}
 {{- end -}}
+{{- if not .sbx -}}
+{{-   $config = setValueAtPath "approval_policy" "on-request" $config -}}
+{{-   $config = setValueAtPath "sandbox_mode" "workspace-write" $config -}}
+{{-   $config = setValueAtPath "sandbox_workspace_write.network_access" false $config -}}
+{{-   $config = setValueAtPath "shell_environment_policy.ignore_default_excludes" false $config -}}
+{{- end -}}
 {{- if eq (toJson $config) (toJson $current) -}}
 {{-   .chezmoi.stdin -}}
 {{- else -}}

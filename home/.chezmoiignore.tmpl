@@ -36,3 +36,8 @@
 .codex
 .codex/**
 {{ end }}
+
+{{ if and (not (lookPath "agy")) (not (stat (joinPath .chezmoi.homeDir ".gemini/antigravity-cli/settings.json"))) }}
+.gemini
+.gemini/**
+{{ end }}
