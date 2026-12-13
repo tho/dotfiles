@@ -21,7 +21,29 @@ _nono_run() {
 }
 
 agy() {
-    _nono_run antigravity agy "$@"
+    case "${1:-}" in
+        -h|--help|-v|-V|--version|acp|agent|agents|changelog|conversations|help|install|login|logout|mcp|mic-serve|models|plugin|plugins|remote-control|update|usage)
+            _nono_run antigravity agy "$@"
+            return
+            ;;
+    esac
+
+    _nono_mode=1
+    _nono_settings=1
+    for _nono_arg in "$@"; do
+        case "$_nono_arg" in
+            --mode|--mode=*) _nono_mode=0 ;;
+            --settings|--settings=*|--sandbox|--sandbox=*) _nono_settings=0 ;;
+            --dangerously-skip-permissions) _nono_mode=0; _nono_settings=0 ;;
+        esac
+    done
+
+    case "$_nono_mode$_nono_settings" in
+        11) _nono_run antigravity agy --mode=accept-edits '--settings={"enableTerminalSandbox":false}' "$@" ;;
+        10) _nono_run antigravity agy --mode=accept-edits "$@" ;;
+        01) _nono_run antigravity agy '--settings={"enableTerminalSandbox":false}' "$@" ;;
+        00) _nono_run antigravity agy "$@" ;;
+    esac
 }
 
 claude() {

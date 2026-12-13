@@ -25,7 +25,36 @@ function _nono_run
 end
 
 function agy --wraps agy
-    _nono_run antigravity agy $argv
+    if test (count $argv) -gt 0
+        switch $argv[1]
+            case -h --help -v -V --version acp agent agents changelog conversations help install login logout mcp mic-serve models plugin plugins remote-control update usage
+                _nono_run antigravity agy $argv
+                return
+        end
+    end
+
+    set -l mode 1
+    set -l settings 1
+    for arg in $argv
+        switch $arg
+            case --mode '--mode=*'
+                set mode 0
+            case --settings '--settings=*' --sandbox '--sandbox=*'
+                set settings 0
+            case --dangerously-skip-permissions
+                set mode 0
+                set settings 0
+        end
+    end
+
+    set -l extra
+    if test $mode -eq 1
+        set -a extra --mode=accept-edits
+    end
+    if test $settings -eq 1
+        set -a extra '--settings={"enableTerminalSandbox":false}'
+    end
+    _nono_run antigravity agy $extra $argv
 end
 
 function claude --wraps claude
