@@ -98,8 +98,6 @@
       "XDG_DATA_DIRS",
       "XDG_STATE_HOME",
       "XDG_CACHE_HOME",
-      "ASTRO_TELEMETRY_DISABLED",
-      "CLAUDE_CODE_ENABLE_TELEMETRY",
       "DO_NOT_TRACK",
       "ENABLE_*",
       "DISABLE_*",

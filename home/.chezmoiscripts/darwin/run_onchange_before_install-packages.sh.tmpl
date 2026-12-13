@@ -4,8 +4,10 @@ set -eufo pipefail
 
 {{ $brews := list
      "fd"
+     "fish"
      "gh"
      "go"
+     "golangci-lint"
      "hunk"
      "jq"
      "lazygit"
@@ -17,7 +19,6 @@ set -eufo pipefail
      "vim"
      "worktrunk" -}}
 
-export HOMEBREW_NO_ANALYTICS=1
 brew analytics off
 brew bundle --file=/dev/stdin <<EOF
 {{ range ($brews | sortAlpha | uniq) -}}
