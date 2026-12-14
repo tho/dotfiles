@@ -35,7 +35,9 @@ jq -s '
     ]) | unique)
 {{- if not .sbx }}
   | .sandbox.enabled = true
+  | .sandbox.allowUnsandboxedCommands = false
   | .sandbox.autoAllowBashIfSandboxed = true
+  | .sandbox.failIfUnavailable = true
   | .sandbox.filesystem.denyRead = (((.sandbox.filesystem.denyRead // []) + [
       "~/.aws",
       "~/.config/gcloud",

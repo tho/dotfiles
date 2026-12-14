@@ -3,6 +3,7 @@ set -eu
 
 jq -s '
   (.[0] // {})
+  | .enableTerminalSandbox = true
   | .permissions.deny = (((.permissions.deny // []) + [
 {{- range list ".aws" ".config/gcloud" ".git-credentials" ".gnupg" ".kube" ".netrc" ".ssh" }}
       {{ printf "read_file(%s/%s)" $.chezmoi.homeDir . | toJson }},

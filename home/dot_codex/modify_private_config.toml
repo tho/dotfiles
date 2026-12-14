@@ -17,8 +17,21 @@
 {{- end -}}
 {{- if not .sbx -}}
 {{-   $config = setValueAtPath "approval_policy" "on-request" $config -}}
-{{-   $config = setValueAtPath "sandbox_mode" "workspace-write" $config -}}
-{{-   $config = setValueAtPath "sandbox_workspace_write.network_access" false $config -}}
+{{- /* workspace-write limits writes but not reads, so use a profile that also hides
+         credentials. Codex rejects default_permissions alongside the legacy keys. */ -}}
+{{-   $_ := unset $config "sandbox_mode" -}}
+{{-   $_ := unset $config "sandbox_workspace_write" -}}
+{{-   $config = setValueAtPath "default_permissions" "hardened" $config -}}
+{{-   $config = setValueAtPath "permissions.hardened.extends" ":workspace" $config -}}
+{{-   $config = setValueAtPath "permissions.hardened.network.enabled" false $config -}}
+{{-   range list ".aws" ".codex/auth.json" ".config/gcloud" ".git-credentials" ".gnupg" ".kube" ".netrc" ".ssh" -}}
+{{-     $config = setValueAtPath (list "permissions" "hardened" "filesystem" (joinPath $.chezmoi.homeDir .)) "deny" $config -}}
+{{-   end -}}
+{{- /* Extending :workspace drops the read-only metadata dirs that workspace-write kept. */ -}}
+{{-   $config = setValueAtPath (list "permissions" "hardened" "filesystem" ":workspace_roots" ".") "write" $config -}}
+{{-   range list ".agents" ".codex" ".git" -}}
+{{-     $config = setValueAtPath (list "permissions" "hardened" "filesystem" ":workspace_roots" .) "read" $config -}}
+{{-   end -}}
 {{-   $config = setValueAtPath "shell_environment_policy.ignore_default_excludes" false $config -}}
 {{- end -}}
 {{- if eq (toJson $config) (toJson $current) -}}
