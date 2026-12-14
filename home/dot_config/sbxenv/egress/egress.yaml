@@ -4,7 +4,7 @@ displayName: Dotfiles egress
 description: Hosts the dotfiles and their tools need in a sandbox
 kind: mixin
 # Bump on any change, so `sbx env plan` shows the kit as changed.
-version: "0.3.0"
+version: "0.3.1"
 capabilities:
   - type: com.docker.sandbox/network-policy@2
     config:
@@ -27,8 +27,5 @@ capabilities:
               - 3xtpsvt5bhrezq6q.private.blob.vercel-storage.com
             methods: [GET]
           - hosts:
-              # GitHub: git over HTTPS (pull and push both POST) and the
-              # REST and GraphQL APIs that gh uses.
               - github.com
               - api.github.com
-            methods: [GET, HEAD, POST, PUT, PATCH, DELETE]
