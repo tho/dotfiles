@@ -43,6 +43,21 @@
     executable = true
     checksum.sha256 = "{{ get (dict "amd64" "0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b" "arm64" "ac0b48237f3d0283813e7154ec063237e519532feb0470c0881a1793ee78fd42") $arch }}"
 
+{{-   $v = "1.29.3" }}
+[".local/bin/leaf"]
+    type = "file"
+    url = "https://github.com/RivoLink/leaf/releases/download/{{ $v }}/leaf-linux-{{ get (dict "amd64" "x86_64" "arm64" "arm64") $arch }}"
+    executable = true
+    checksum.sha256 = "{{ get (dict "amd64" "4037cbe69a24820921ad56f2c43595c52563ec57ffce80e9b9cf53d2e2c40cf7" "arm64" "f07a87be4c6ccbabd2864bc61c1d72aa249d832cf1b2a01bed980529b19ef125") $arch }}"
+
+{{-   $v = "r42" }}
+[".local/bin/lf"]
+    type = "archive-file"
+    url = "https://github.com/gokcehan/lf/releases/download/{{ $v }}/lf-linux-{{ $arch }}.tar.gz"
+    path = "lf"
+    executable = true
+    checksum.sha256 = "{{ get (dict "amd64" "c6abe6c0c11a0a4ae89754884aad67de18decc113935cbc5eaa57dc0d1850fb4" "arm64" "b8095f4f9d2561340bea019a21ce5a7ac671f4c76402b7039732c003b6c03951") $arch }}"
+
 {{-   $v = "0.13.7" }}
 {{-   $url := printf "https://github.com/astral-sh/uv/releases/download/%s/uv-%s-unknown-linux-gnu.tar.gz" $v (get (dict "amd64" "x86_64" "arm64" "aarch64") $arch) }}
 {{-   $sha256 := get (dict "amd64" "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83" "arm64" "71279f8d3c67241e807b9d8db872d1bf541579fb9f08b7d1eb1682196d1e57dc") $arch }}
