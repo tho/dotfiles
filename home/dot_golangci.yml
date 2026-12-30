@@ -75,7 +75,7 @@ linters:
       check-blank: true
 
     errchkjson:
-      check-error-free-encoding: true
+      check-error-free-encoding: false  # true rejects the error check that errcheck check-blank requires
       report-no-exported: true
 
     exhaustive:
