@@ -58,9 +58,9 @@
     executable = true
     checksum.sha256 = "{{ get (dict "amd64" "c6abe6c0c11a0a4ae89754884aad67de18decc113935cbc5eaa57dc0d1850fb4" "arm64" "b8095f4f9d2561340bea019a21ce5a7ac671f4c76402b7039732c003b6c03951") $arch }}"
 
-{{-   $v = "0.13.7" }}
+{{-   $v = "0.14.0" }}
 {{-   $url := printf "https://github.com/astral-sh/uv/releases/download/%s/uv-%s-unknown-linux-gnu.tar.gz" $v (get (dict "amd64" "x86_64" "arm64" "aarch64") $arch) }}
-{{-   $sha256 := get (dict "amd64" "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83" "arm64" "71279f8d3c67241e807b9d8db872d1bf541579fb9f08b7d1eb1682196d1e57dc") $arch }}
+{{-   $sha256 := get (dict "amd64" "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9" "arm64" "8c02faed8eca1fba99194a9ee56c4795ff78d894bb28559cc2898257d7a88fef") $arch }}
 {{-   range list "uv" "uvx" }}
 [".local/bin/{{ . }}"]
     type = "archive-file"
